@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { subscribeNewsletter } from "@/lib/api";
+import { Logo } from "@/components/Logo";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -31,19 +33,13 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="border-t border-slate-800 bg-[#101820] text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5 text-white">
-              <span
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold tracking-tight text-white"
-                aria-hidden="true"
-              >
-                GS
-              </span>
-              <span className="text-base font-semibold tracking-tight">Goat Solutions</span>
-            </div>
+            <Link href="/" className="inline-flex shrink-0">
+              <Logo on="dark" width={176} className="block h-auto w-[176px]" />
+            </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               Modern web platforms, FastAPI services, and pragmatic engineering support for
               growing teams.
@@ -96,12 +92,12 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-teal-500 focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#FA4616] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="shrink-0 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-500 disabled:opacity-60"
+                className="shrink-0 rounded-lg bg-[#FA4616] px-4 py-2 text-sm font-semibold text-[#101820] transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 {submitting ? "…" : "Join"}
               </button>
@@ -109,7 +105,7 @@ export function Footer() {
             {status.type !== "idle" && (
               <p
                 className={`mt-2 text-xs ${
-                  status.type === "ok" ? "text-teal-300" : "text-red-300"
+                  status.type === "ok" ? "text-emerald-300" : "text-red-300"
                 }`}
               >
                 {status.text}
@@ -118,7 +114,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Goat Solutions. All rights reserved.</p>
           <p>Powered by Next.js &amp; FastAPI</p>
         </div>

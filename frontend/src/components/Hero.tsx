@@ -17,7 +17,7 @@ export function Hero() {
             <ApiStatusBadge />
           </div>
 
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-[#101820] sm:text-5xl lg:text-6xl">
             Reliable software built for teams ready to grow.
           </h1>
 
@@ -30,14 +30,14 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#FA4616] px-5 py-3 text-sm font-semibold text-[#101820] transition-opacity hover:opacity-90"
             >
               Schedule a consultation
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#services"
-              className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-[#101820] transition-colors hover:bg-slate-50"
             >
               Explore services
             </a>
@@ -48,10 +48,10 @@ export function Hero() {
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#C23008]">
                   Foundation Ready
                 </p>
-                <p className="mt-1 text-base font-semibold text-slate-900">
+                <p className="mt-1 text-base font-semibold text-[#101820]">
                   Full-Stack Architecture
                 </p>
               </div>
@@ -64,7 +64,7 @@ export function Hero() {
               {STACK_HIGHLIGHTS.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-teal-700"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#FA4616]"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -75,11 +75,11 @@ export function Hero() {
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5">
               <div className="rounded-lg bg-white p-3.5 ring-1 ring-slate-200/80">
                 <p className="text-xs text-slate-500">Frontend</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">Next.js 15</p>
+                <p className="mt-1 text-sm font-semibold text-[#101820]">Next.js 15</p>
               </div>
               <div className="rounded-lg bg-white p-3.5 ring-1 ring-slate-200/80">
                 <p className="text-xs text-slate-500">Backend</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">FastAPI</p>
+                <p className="mt-1 text-sm font-semibold text-[#101820]">FastAPI</p>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/Logo";
 
 const NAV_LINKS = [
   { href: "#services", label: "Services" },
@@ -15,18 +16,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#fafafa]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 text-slate-900">
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-tight text-white"
-            aria-hidden="true"
-          >
-            GS
-          </span>
-          <span className="text-base font-semibold tracking-tight">
-            Goat <span className="text-teal-700">Solutions</span>
-          </span>
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="site-logo">
+          <Logo eager />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
@@ -34,7 +27,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-[#101820]"
             >
               {item.label}
             </a>
@@ -44,7 +37,7 @@ export function Navbar() {
         <div className="hidden md:block">
           <a
             href="#contact"
-            className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-lg bg-[#FA4616] px-4 py-2 text-sm font-semibold text-[#101820] transition-opacity hover:opacity-90"
           >
             Start a project
           </a>
@@ -52,7 +45,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-[#101820] hover:bg-slate-100 md:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
@@ -69,7 +62,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-md px-2 py-1.5 text-sm font-medium text-[#101820] hover:bg-slate-50"
               >
                 {item.label}
               </a>
@@ -77,7 +70,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800"
+              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#FA4616] px-4 py-2.5 text-sm font-semibold text-[#101820] hover:opacity-90"
             >
               Start a project
             </a>

@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
+:root {
+  --brand-orange: #FA4616;
+  --brand-orange-text: #C23008; /* small orange text and links on white */
+  --brand-ink: #101820;
+  --brand-white: #FFFFFF;
+}
+
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-500: #64748b;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand-orange: #FA4616;
+  --color-brand-orange-text: #C23008;
+  --color-brand-ink: #101820;
+  --color-brand-white: #FFFFFF;
 }
 
 html {
@@ -18,6 +21,26 @@ html {
 
 body {
   background-color: #fafafa;
-  color: #0f172a;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color: var(--brand-ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+.site-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.site-logo img {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .site-logo img {
+    width: 128px;
+  }
 }

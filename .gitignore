@@ -22,6 +22,11 @@ backend/data/
 .env.local
 .env.*.local
 
+# Brand source files (keep out of deployed site)
+_brand-source/
+Goat-Solutions-Logo.zip
+Goat-Solutions-Logo.png
+
 # OS & editor
 .DS_Store
 Thumbs.db

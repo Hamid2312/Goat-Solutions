@@ -32,10 +32,10 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C23008]">
               Capabilities
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#101820] sm:text-4xl">
               Practical engineering across the stack.
             </h2>
             <p className="mt-3 text-base text-slate-600">
@@ -45,7 +45,7 @@ export function Services() {
           </div>
           <p className="text-xs font-medium text-slate-500">
             Data source:{" "}
-            <span className={source === "api" ? "text-teal-700" : "text-slate-600"}>
+            <span className={source === "api" ? "text-[#C23008]" : "text-slate-600"}>
               {source === "api" ? "FastAPI live catalog" : "Local fallback catalog"}
             </span>
           </p>
@@ -60,7 +60,7 @@ export function Services() {
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FA4616]/10 text-[#FA4616]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600">
@@ -68,13 +68,13 @@ export function Services() {
                   </span>
                 </div>
 
-                <h3 className="mt-5 text-xl font-semibold text-slate-900">{service.title}</h3>
+                <h3 className="mt-5 text-xl font-semibold text-[#101820]">{service.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{service.summary}</p>
 
                 <ul className="mt-5 space-y-2 border-t border-slate-100 pt-5">
                   {service.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-center gap-2.5 text-sm text-slate-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-teal-600" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#FA4616]" aria-hidden="true" />
                       {highlight}
                     </li>
                   ))}
