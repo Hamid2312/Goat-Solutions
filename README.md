@@ -19,11 +19,16 @@ A clean, production-ready full-stack website built with **Next.js** (App Router,
 │   ├── requirements.txt
 │   └── .env.example
 └── frontend/
+    ├── public/
+    │   ├── brand/         # Official Goat Solutions SVG logos & symbols
+    │   ├── icon-192.png
+    │   └── icon-512.png
     ├── src/
-    │   ├── app/           # Next.js App Router layout, styles, and page
-    │   ├── components/    # Modular UI components
-    │   └── lib/api.ts     # Typed FastAPI client
+    │   ├── app/           # Next.js App Router layout, icons, manifest & page
+    │   ├── components/    # Modular UI components (including Logo.tsx)
+    │   └── lib/           # Typed FastAPI client & site URL config
     ├── package.json
+    ├── vercel.json        # Vercel Next.js build config
     └── .env.example
 ```
 
@@ -86,6 +91,19 @@ Open `http://localhost:3000` in your browser.
 ### Frontend (`frontend/.env.local`)
 
 - `NEXT_PUBLIC_API_URL` — FastAPI base URL (default: `http://127.0.0.1:8000`)
+- `NEXT_PUBLIC_SITE_URL` — production site URL used for Open Graph and JSON-LD metadata (default: `https://goatsolutions.dev`)
+
+## Deploying on Vercel
+
+Because this repository contains both `frontend/` (Next.js) and `backend/` (FastAPI), configure Vercel to build from `frontend`:
+
+1. Open your project on Vercel → **Settings** → **General** → **Root Directory**.
+2. Click **Edit**, enter `frontend`, and click **Save**.
+3. Confirm **Framework Preset** is **Next.js** ([`frontend/vercel.json`](frontend/vercel.json) defines the framework, install, and build commands).
+4. Optional: add environment variables under **Settings** → **Environment Variables**:
+   - `NEXT_PUBLIC_SITE_URL` — your live Vercel or custom domain (e.g. `https://your-domain.com`)
+   - `NEXT_PUBLIC_API_URL` — your deployed FastAPI backend URL
+5. Click **Redeploy**.
 
 ## Verification
 
