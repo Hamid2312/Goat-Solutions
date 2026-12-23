@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Services } from "@/components/Services";
-import { WhyUs } from "@/components/WhyUs";
+import { GoatScene } from "@/components/GoatScene";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { ContactForm } from "@/components/ContactForm";
@@ -14,7 +14,7 @@ export function ServicesAndContact() {
   return (
     <>
       <Services onAskAbout={setSelectedService} />
-      <WhyUs />
+      <GoatScene />
       <Process />
       <Faq />
       <ContactForm
