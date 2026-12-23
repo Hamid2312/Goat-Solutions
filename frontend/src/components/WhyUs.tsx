@@ -1,3 +1,5 @@
+import { IntroVideo } from "@/components/IntroVideo";
+
 const ACRONYM = [
   { initial: "G", rest: "reatest" },
   { initial: "O", rest: "f" },
@@ -65,6 +67,13 @@ export function WhyUs() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div
+        className="mx-auto w-full max-w-[1184px] px-4 sm:px-6 lg:px-8"
+        style={{ marginTop: "clamp(56px, 8vw, 112px)" }}
+      >
+        <IntroVideo />
       </div>
     </section>
   );
