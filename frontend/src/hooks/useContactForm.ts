@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-export type FormStatus = "idle" | "sending" | "sent" | "error";
+export type FormStatus = "idle" | "sending" | "sent" | "error" | "mailto";
 
 export function useContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -17,7 +17,10 @@ export function useContactForm() {
     delete data.botcheck;
 
     if (!site.formKey) {
-      setStatus("error");
+      const subject = `New website message: ${data.service} (${data.name})`;
+      const body = `Name: ${data.name}\nCompany: ${data.company || "-"}\nService: ${data.service}\n\n${data.message}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus("mailto");
       return;
     }
 

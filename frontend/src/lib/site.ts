@@ -10,13 +10,15 @@ export const site = {
     label: "@goat_solutions",
     href: "https://www.tiktok.com/@goat_solutions",
   },
-  // Hamid gives this link in his message. If he did not, leave it empty and hide the Facebook link.
   facebook: {
     label: "Goat Solutions",
     href: "https://www.facebook.com/share/1AdkB11TFF/",
   },
-  // Web3Forms access key from Hamid's message. It is allowed to be public.
+  // Free key from web3forms.com (they email it to you). Safe to be public.
+  // While empty, the contact form opens the visitor's email app instead.
   formKey: "",
+  // Optional WhatsApp number: digits only, with country code. Empty hides the button.
+  whatsapp: "",
 };
 
 export const navLinks = [

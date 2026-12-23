@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ServicesAndContact } from "@/components/ServicesAndContact";
 import { Footer } from "@/components/Footer";
+import { StickyCta } from "@/components/StickyCta";
 import { site, socialLinks } from "@/lib/site";
 
 const organizationJsonLd = {
@@ -26,6 +27,7 @@ export default function HomePage() {
         <Hero />
         <ServicesAndContact />
       </main>
+      <StickyCta />
       <Footer />
     </div>
   );

@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const FAQS = [
   {
@@ -33,10 +34,14 @@ export function Faq() {
       className="scroll-mt-[84px] border-b border-slate-200/80 bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight text-[#101820] sm:text-4xl">
-          FAQ
-        </h2>
+        <Reveal>
+          <p className="eyebrow mb-4">FAQ</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-[#101820] sm:text-4xl">
+            Common questions
+          </h2>
+        </Reveal>
 
+        <Reveal delay={100}>
         <div className="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
           {FAQS.map((item) => (
             <details key={item.question} className="group">
@@ -53,6 +58,7 @@ export function Faq() {
             </details>
           ))}
         </div>
+        </Reveal>
       </div>
     </section>
   );

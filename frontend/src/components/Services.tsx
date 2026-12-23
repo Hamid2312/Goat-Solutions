@@ -2,6 +2,7 @@
 
 import { ArrowRight, Code2, Megaphone, Palette, Sparkles } from "lucide-react";
 import { SERVICES } from "@/lib/services";
+import { Reveal } from "@/components/Reveal";
 
 const ICONS = [Code2, Sparkles, Palette, Megaphone];
 
@@ -16,24 +17,25 @@ export function Services({ onAskAbout }: ServicesProps) {
       className="scroll-mt-[84px] border-b border-slate-200/80 bg-[#fafafa] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow mb-4">What we do</p>
           <h2 className="text-3xl font-semibold tracking-tight text-[#101820] sm:text-4xl">
             Everything your business needs online
           </h2>
           <p className="mt-3 text-base text-slate-600">
             Pick one service, or let one team handle all of it.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {SERVICES.map((service, index) => {
             const Icon = ICONS[index % ICONS.length];
             return (
+              <Reveal key={service.id} delay={index * 100} className="h-full">
               <article
-                key={service.id}
-                className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-shadow hover:shadow-sm"
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#FA4616]/40 hover:shadow-[0_24px_48px_-24px_rgba(16,24,32,0.28)]"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FA4616]/10 text-[#FA4616]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FA4616]/10 text-[#FA4616] transition-colors duration-300 group-hover:bg-[#FA4616] group-hover:text-[#101820]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
 
@@ -70,6 +72,7 @@ export function Services({ onAskAbout }: ServicesProps) {
                   </a>
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>
