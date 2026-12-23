@@ -19,18 +19,31 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background-color: #fafafa;
+  background-color: #FFFFFF;
   color: var(--brand-ink);
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
+:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
 .site-logo {
   display: inline-flex;
   flex-shrink: 0;
+  align-items: center;
 }
 
 .site-logo img {
@@ -42,5 +55,24 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 640px) {
   .site-logo img {
     width: 128px;
+  }
+}
+
+@keyframes hero-symbol-in {
+  from {
+    transform: translateX(40px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.hero-symbol-enter {
+  animation: hero-symbol-in 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-symbol-enter {
+    animation: none;
   }
 }

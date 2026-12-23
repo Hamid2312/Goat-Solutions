@@ -1,122 +1,70 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { subscribeNewsletter } from "@/lib/api";
 import { Logo } from "@/components/Logo";
+import { navLinks, site, socialLinks } from "@/lib/site";
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<{ type: "idle" | "ok" | "error"; text: string }>({
-    type: "idle",
-    text: "",
-  });
-  const [submitting, setSubmitting] = useState(false);
-
-  async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitting(true);
-    setStatus({ type: "idle", text: "" });
-
-    try {
-      const response = await subscribeNewsletter(email);
-      setStatus({ type: "ok", text: response.message });
-      setEmail("");
-    } catch (err) {
-      setStatus({
-        type: "error",
-        text: err instanceof Error ? err.message : "Subscription failed. Please try again.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
   return (
-    <footer className="border-t border-slate-800 bg-[#101820] text-slate-300">
+    <footer className="border-t border-white/10 bg-[#101820] text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex shrink-0">
-              <Logo on="dark" width={176} className="block h-auto w-[176px]" />
+            <Link href="/" className="inline-flex min-h-[44px] shrink-0 items-center">
+              <Logo on="dark" width={176} eager className="block h-auto w-[176px]" />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Modern web platforms, FastAPI services, and pragmatic engineering support for
-              growing teams.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
+              Software, AI, design and digital marketing for your business.
             </p>
           </div>
 
           <div className="md:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Navigation
+              Menu
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="#services" className="hover:text-white">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-white">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#process" className="hover:text-white">
-                  Process
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-white">
-                  Contact
-                </a>
-              </li>
+            <ul className="mt-4 space-y-1 text-sm">
+              {navLinks.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="inline-flex min-h-[44px] items-center text-slate-200 transition-colors hover:text-white md:min-h-[36px]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="md:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Stay updated
+              Connect
             </h3>
-            <p className="mt-3 text-sm text-slate-400">
-              Occasional engineering notes and release updates. No spam.
-            </p>
-            <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
-              <label htmlFor="newsletter-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                className="w-full min-w-0 rounded-lg border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#FA4616] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="shrink-0 rounded-lg bg-[#FA4616] px-4 py-2 text-sm font-semibold text-[#101820] transition-opacity hover:opacity-90 disabled:opacity-60"
-              >
-                {submitting ? "…" : "Join"}
-              </button>
-            </form>
-            {status.type !== "idle" && (
-              <p
-                className={`mt-2 text-xs ${
-                  status.type === "ok" ? "text-emerald-300" : "text-red-300"
-                }`}
-              >
-                {status.text}
-              </p>
-            )}
+            <ul className="mt-4 space-y-1 text-sm">
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex min-h-[44px] items-center text-slate-200 transition-colors hover:text-white md:min-h-[36px]"
+                >
+                  {site.email}
+                </a>
+              </li>
+              {socialLinks.map((social) => (
+                <li key={social.key}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center text-slate-200 transition-colors hover:text-white md:min-h-[36px]"
+                  >
+                    {social.name}: {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Goat Solutions. All rights reserved.</p>
-          <p>Powered by Next.js &amp; FastAPI</p>
+        <div className="mt-12 border-t border-white/10 pt-6 text-xs text-slate-400">
+          <p>© 2026 {site.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -1,18 +1,17 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Services } from "@/components/Services";
-import { About } from "@/components/About";
-import { Process } from "@/components/Process";
-import { ContactForm } from "@/components/ContactForm";
+import { ServicesAndContact } from "@/components/ServicesAndContact";
 import { Footer } from "@/components/Footer";
-import { SITE_URL } from "@/lib/site";
+import { site, socialLinks } from "@/lib/site";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Goat Solutions",
-  url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/icon-512.png`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: `${site.url}/icon-512.png`,
+  email: site.email,
+  sameAs: socialLinks.map((social) => social.href),
 };
 
 export default function HomePage() {
@@ -25,10 +24,7 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <Services />
-        <About />
-        <Process />
-        <ContactForm />
+        <ServicesAndContact />
       </main>
       <Footer />
     </div>

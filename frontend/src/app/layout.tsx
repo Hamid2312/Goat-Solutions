@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
-import { SITE_URL } from "@/lib/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -10,17 +10,17 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const PAGE_TITLE = "Goat Solutions — Modern Software & Digital Engineering";
+const PAGE_TITLE = "Goat Solutions | Software, AI, design and digital marketing";
 const PAGE_DESCRIPTION =
-  "Goat Solutions builds reliable web platforms, FastAPI backends, and scalable digital systems tailored for modern businesses.";
+  "Goat Solutions builds websites, software and AI, and handles design and digital marketing. One team to help your business become the greatest of all time.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(site.url),
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "Goat Solutions",
+    siteName: site.name,
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "/",
@@ -43,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body className="min-h-screen bg-[#fafafa] font-sans text-[#101820] antialiased">
+      <body className="min-h-screen bg-white font-sans text-[#101820] antialiased">
         {children}
       </body>
     </html>
